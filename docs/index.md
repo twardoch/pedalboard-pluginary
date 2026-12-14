@@ -35,9 +35,9 @@ The first scan can take a while; results are cached in a local SQLite database, 
 
 ## Platform support
 
-| Format | macOS | Windows | Linux |
-|--------|:-----:|:-------:|:-----:|
-| VST3   | yes   | yes     | yes   |
-| AU (aufx) | yes | —      | —     |
+| Format    | macOS | Windows | Linux |
+| --------- | :---: | :-----: | :---: |
+| VST3      |  yes  |   yes   |  yes  |
+| AU (aufx) |  yes  |    —    |   —   |
 
 Audio Units exist only on macOS, so AU scanning runs there alone (via `auval`). VST3 discovery works everywhere Pedalboard runs.

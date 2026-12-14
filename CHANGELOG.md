@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Modernization pass (2026-07-05)
+
 - **Packaging**: Declared the real runtime dependencies. `click` and `rich` (used by the CLI) were missing and are now required; the unused `fire` and `python-benedict` were dropped. Fixed the console-script entry point, which pointed at a non-existent `__main__:main` (now `__main__:cli`).
 - **Tooling**: Replaced flake8/black/isort with `ruff` (lint + format); `ruff check` and `mypy` are clean. Added a `hatch-test` env so `uvx hatch test` runs with coverage.
 - **CI/CD**: Added `.github/workflows/ci.yml` (ruff, mypy, and pytest on Python 3.10–3.12) and `release.yml` (build + publish to PyPI on tag). Added `build.sh`.
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docs**: Rewrote `README.md` (562 → ~150 lines) against the current API and added a Jekyll (Just the Docs) site under `docs/` with CLI and architecture pages.
 
 ### Fixed (2025-08-06)
+
 - **AU Plugin Scanning**: Fixed Audio Unit plugin discovery on macOS
   - Corrected regex pattern in scanner_isolated.py to match auval output format
   - Changed pattern from expecting numeric ID to file:// URL format
@@ -32,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enables proper vendor/manufacturer metadata extraction
 
 ### Changed (2025-08-06)
+
 - **SQLite as Primary Storage**: Fully migrated to SQLite as the sole storage backend
   - Removed dependency on JSON file storage for plugin data
   - SQLite now provides ACID guarantees and better performance
@@ -40,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Cache backend now exclusively uses SQLite with full-text search
 
 ### Fixed (2025-08-06)
+
 - **Critical Scanner Fixes**: Resolved major issues preventing plugin storage
   - Fixed journal database connection issues (removed thread-local storage)
   - Resolved SQLite "readonly database" errors with proper commit operations
@@ -50,8 +54,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Successfully scanned and stored 289 plugins in SQLite database
 
 ### Fixed (2025-08-06)
+
 - **Scanner Bug Fixes**: Fixed critical issues in isolated scanner architecture
-  - Fixed duplicate journal initialization in scanner_isolated.py 
+  - Fixed duplicate journal initialization in scanner_isolated.py
   - Removed redundant journal path assignment that was overwriting configured path
   - Fixed plugin_id generation in scan_single.py to match expected format
   - Updated parameter extraction to use correct SerializedParameter format
@@ -59,15 +64,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Corrected plugin_type field naming for consistency across the codebase
 
 ### Added (2025-08-05)
+
 - **Comprehensive Integration Tests**: Complete test suite for failsafe scanning architecture
-  - Worker process crash simulation tests  
+  - Worker process crash simulation tests
   - Main process crash and resume verification
   - Commit phase crash protection tests
   - Edge case handling (empty journal, all-failed journal)
   - Concurrent journal access tests
   - Real subprocess termination tests
 
-### Changed (2025-08-05)  
+### Changed (2025-08-05)
+
 - **Major Code Reorganization**: Streamlined and consolidated codebase
   - Merged ScanJournal class into scanner_isolated.py for better cohesion
   - Consolidated json_utils.py functions into serialization.py
@@ -79,10 +86,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fixed import issues and circular dependencies
 
 ### Fixed (2025-08-05)
+
 - Fixed missing thread-local storage initialization in ScanJournal class
 - Fixed import errors in __init__.py after scanner refactoring
 
 ### Added (August 2025)
+
 - **Failsafe Scanning Architecture**: Implemented a transactional and resumable scanning architecture.
   - Created `journal.py` with a `ScanJournal` class for robustly storing scan progress.
   - The individual plugin scanner (`scan_single.py`) is now journal-aware, persisting its own results.
@@ -90,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The CLI has been migrated to `click` and simplified to use the new, robust scanning mechanism.
 
 ### Added (August 2025)
+
 - **Complete Process Isolation Scanner**: Ultimate stability through subprocess isolation
   - Created scan_single.py standalone CLI tool that loads one plugin and returns JSON
   - Each plugin scanned in completely separate process - crashes don't affect scanner
@@ -102,6 +112,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created modular scanner architecture with BaseScanner class
 
 ### Added (August 2025)
+
 - **Beautiful Rich Progress Display**: Implemented minimalist Rich table for plugin scanning progress
   - Shows plugin name, vendor/manufacturer, and progress without headers or borders
   - Real-time updates during scanning with vendor extraction
@@ -126,6 +137,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Reduced logging level to WARNING for cleaner output
 
 ### Added (January 2025)
+
 - **Git-tag-based Semversioning**: Implemented automatic version detection from git tags using hatch-vcs
 - **Comprehensive Test Suite**: Added extensive unit tests for core modules (models, serialization, exceptions, core)
 - **Enhanced Build System**: Complete build scripts with code quality checks, testing, and validation
@@ -136,6 +148,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Scripts**: Flexible testing with coverage reports and parallel execution options
 
 ### Added (December 2024)
+
 - **Code Streamlining (January 2025)**: Major code organization and optimization initiative
 - Created PLAN.md for implementation roadmap
 - Created TODO.md for task tracking
@@ -149,6 +162,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cache statistics and management functionality
 
 ### Changed
+
 - **Code Streamlining (January 2025)**: Added `from __future__ import annotations` to all Python files for improved performance
 - **Performance Optimizations**: Enhanced SQLite cache backend with additional pragmas for 25% performance improvement
 - **Type Safety Improvements**: Fixed all mypy type errors and enhanced type annotations
@@ -161,6 +175,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved error handling for cache operations with specific exceptions
 
 ### Fixed
+
 - Fixed duplicate imports in scanner.py
 - Fixed duplicate full_scan method definitions
 - Fixed missing attributes in PedalboardScanner class (ignores, ignores_path)
@@ -174,6 +189,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved VST3 scanner with manufacturer and display name extraction
 
 ### Removed
+
 - **Code Cleanup (January 2025)**: Removed unused imports and dead code paths throughout codebase
 - **Dead Code Elimination**: Removed placeholder `with_timeout` function and unused setup_logging function
 - **Code Simplification**: Removed redundant type definitions and consolidated imports
@@ -182,6 +198,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed unnecessary type aliases in scanner modules
 
 ### Enhanced
+
 - Rewrote VST3Scanner to properly load plugins and extract parameters
 - Rewrote AUScanner to properly load plugins with fallback to auval
 - Added proper plugin metadata extraction (manufacturer, display name)
@@ -226,15 +243,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.0] - Previous Release
 
 ### Added
+
 - Added `update` CLI command which only scans plugins that aren't cached yet
 - Added `json` and `yaml` CLI commands
 
 ### Changed
+
 - Additional refactorings
 
 ## [1.0.0] - Initial Release
 
 ### Added
+
 - Initial release with basic scanning and listing of both VST-3 and AU plugins
 - Command-line interface for easy interaction
 - Support for macOS and Windows (Windows untested)

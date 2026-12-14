@@ -1,86 +1,75 @@
 exclude: '^docs/conf.py'
-
 repos:
-- repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.5.0
-  hooks:
-  - id: trailing-whitespace
-  - id: check-added-large-files
-  - id: check-ast
-  - id: check-json
-  - id: check-merge-conflict
-  - id: check-xml
-  - id: check-yaml
-  - id: debug-statements
-  - id: end-of-file-fixer
-  - id: requirements-txt-fixer
-  - id: mixed-line-ending
-    args: ['--fix=auto']  # replace 'auto' with 'lf' to enforce Linux/Mac line endings or 'crlf' for Windows
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-xml
+      - id: check-yaml
+      - id: debug-statements
+      - id: end-of-file-fixer
+      - id: requirements-txt-fixer
+      - id: mixed-line-ending
+        args: ['--fix=auto'] # replace 'auto' with 'lf' to enforce Linux/Mac line endings or 'crlf' for Windows
+  ## If you want to automatically "modernize" your Python code:
+  # - repo: https://github.com/asottile/pyupgrade
+  #   rev: v3.7.0
+  #   hooks:
+  #   - id: pyupgrade
+  #     args: ['--py37-plus']
 
-## If you want to automatically "modernize" your Python code:
-# - repo: https://github.com/asottile/pyupgrade
-#   rev: v3.7.0
-#   hooks:
-#   - id: pyupgrade
-#     args: ['--py37-plus']
-
-## If you want to avoid flake8 errors due to unused vars or imports:
-# - repo: https://github.com/PyCQA/autoflake
-#   rev: v2.1.1
-#   hooks:
-#   - id: autoflake
-#     args: [
-#       --in-place,
-#       --remove-all-unused-imports,
-#       --remove-unused-variables,
-#     ]
-
-- repo: https://github.com/PyCQA/isort
-  rev: 5.12.0
-  hooks:
-  - id: isort
-
-- repo: https://github.com/psf/black
-  rev: 23.11.0
-  hooks:
-  - id: black
-    language_version: python3
-
-## If like to embrace black styles even in the docs:
-# - repo: https://github.com/asottile/blacken-docs
-#   rev: v1.13.0
-#   hooks:
-#   - id: blacken-docs
-#     additional_dependencies: [black]
-
-- repo: https://github.com/PyCQA/flake8
-  rev: 6.1.0
-  hooks:
-  - id: flake8
-  ## You can add flake8 plugins via `additional_dependencies`:
-  #  additional_dependencies: [flake8-bugbear]
-
-- repo: https://github.com/pre-commit/mirrors-mypy
-  rev: v1.7.0 # Or choose the latest version
-  hooks:
-  - id: mypy
-    # You might need to specify `additional_dependencies` for mypy to find your project's dependencies
-    # e.g., additional_dependencies: [types-setuptools, types-requests]
-    # For this project:
-    additional_dependencies: [
-      types-setuptools, # For pkg_resources, etc.
-      # Add stubs for other dependencies if mypy complains and they exist
-      # types-fire, types-tqdm, types-python-benedict might not exist or be mature.
-      # For now, we'll rely on inline # type: ignore for problematic libs
-      # and the mypy config in pyproject.toml for global settings.
-      "pedalboard", # To make mypy aware of pedalboard, even if it has no stubs
-      "fire",
-      "tqdm",
-      "python-benedict"
-    ]
-    # It's good practice to also configure mypy via pyproject.toml or mypy.ini
-    # For example, to specify the Python version, follow imports, etc.
-    args: [--config-file=pyproject.toml] # Point to pyproject.toml for config
+  ## If you want to avoid flake8 errors due to unused vars or imports:
+  # - repo: https://github.com/PyCQA/autoflake
+  #   rev: v2.1.1
+  #   hooks:
+  #   - id: autoflake
+  #     args: [
+  #       --in-place,
+  #       --remove-all-unused-imports,
+  #       --remove-unused-variables,
+  #     ]
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+  - repo: https://github.com/psf/black
+    rev: 23.11.0
+    hooks:
+      - id: black
+        language_version: python3
+  ## If like to embrace black styles even in the docs:
+  # - repo: https://github.com/asottile/blacken-docs
+  #   rev: v1.13.0
+  #   hooks:
+  #   - id: blacken-docs
+  #     additional_dependencies: [black]
+  - repo: https://github.com/PyCQA/flake8
+    rev: 6.1.0
+    hooks:
+      - id: flake8
+    ## You can add flake8 plugins via `additional_dependencies`:
+    #  additional_dependencies: [flake8-bugbear]
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.7.0 # Or choose the latest version
+    hooks:
+      - id: mypy
+        # You might need to specify `additional_dependencies` for mypy to find your project's dependencies
+        # e.g., additional_dependencies: [types-setuptools, types-requests]
+        # For this project:
+        additional_dependencies: [types-setuptools, # For pkg_resources, etc.
+          # Add stubs for other dependencies if mypy complains and they exist
+          # types-fire, types-tqdm, types-python-benedict might not exist or be mature.
+          # For now, we'll rely on inline # type: ignore for problematic libs
+          # and the mypy config in pyproject.toml for global settings.
+          "pedalboard", # To make mypy aware of pedalboard, even if it has no stubs
+          "fire", "tqdm", "python-benedict"]
+        # It's good practice to also configure mypy via pyproject.toml or mypy.ini
+        # For example, to specify the Python version, follow imports, etc.
+        args: [--config-file=pyproject.toml] # Point to pyproject.toml for config
 
 ## Check for misspells in documentation files:
 # - repo: https://github.com/codespell-project/codespell

@@ -13,14 +13,17 @@
 ## Next
 
 ### Tests & coverage
+
 - [ ] Measure coverage and lift to 80%+ (sqlite_backend and scan_single are thin)
 - [ ] Codify the 289-plugin benchmark from CLAUDE.md as a (skippable) benchmark test
 
 ### Code quality
+
 - [ ] Remove dead modules if confirmed unused (scanner_clean.py, json_backend.py, migration.py)
 - [ ] Replace `datetime.utcnow()` in serialization.py with timezone-aware `datetime.now(UTC)`
 
 ### Features
+
 - [ ] Plugin categorisation and tagging
 - [ ] Preset management
 - [ ] Adaptive per-plugin timeout based on prior scan time

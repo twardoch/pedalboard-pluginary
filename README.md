@@ -81,10 +81,10 @@ details = pp.get_plugin_details("vst3/FabFilter Pro-Q 3")
 
 ## Platform support
 
-| Format | macOS | Windows | Linux |
-|--------|:-----:|:-------:|:-----:|
-| VST3   | yes   | yes     | yes   |
-| AU (aufx) | yes | —      | —     |
+| Format    | macOS | Windows | Linux |
+| --------- | :---: | :-----: | :---: |
+| VST3      |  yes  |   yes   |  yes  |
+| AU (aufx) |  yes  |    —    |   —   |
 
 Audio Units exist only on macOS, so AU scanning runs there alone (via `auval`). VST3 discovery works everywhere Pedalboard runs. The cache lives under the platform's standard data directory: `~/Library/Application Support` on macOS, `%APPDATA%` on Windows, and `$XDG_CACHE_HOME` (or `~/.cache`) on Linux.
 

@@ -22,18 +22,21 @@ This document contains information for developers working on Pedalboard Pluginar
 ### Setup Development Environment
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/twardoch/pedalboard-pluginary.git
    cd pedalboard-pluginary
    ```
 
-2. Create a virtual environment:
+1. Create a virtual environment:
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. Install in development mode:
+1. Install in development mode:
+
    ```bash
    pip install -e ".[dev]"
    ```
@@ -49,6 +52,7 @@ The project uses several code quality tools:
 - **pytest**: Testing with coverage
 
 Run all checks:
+
 ```bash
 ./build.sh
 ```
@@ -60,10 +64,10 @@ Run all checks:
 The main build script (`build.sh`) performs:
 
 1. ✅ Code quality checks (black, isort, flake8, mypy)
-2. 🧪 Test suite execution with coverage
-3. 📦 Package building
-4. 🔍 Package validation
-5. 🚀 Local installation and testing
+1. 🧪 Test suite execution with coverage
+1. 📦 Package building
+1. 🔍 Package validation
+1. 🚀 Local installation and testing
 
 ```bash
 ./build.sh
@@ -72,21 +76,25 @@ The main build script (`build.sh`) performs:
 ### Testing
 
 #### Run All Tests
+
 ```bash
 ./scripts/test.sh
 ```
 
 #### Run Tests with Options
+
 ```bash
 ./scripts/test.sh --verbose --coverage-html --coverage-fail-under 90
 ```
 
 #### Run Specific Tests
+
 ```bash
 ./scripts/test.sh --pattern "test_core"
 ```
 
 #### Test Options
+
 - `--coverage-html`: Generate HTML coverage report
 - `--coverage-xml`: Generate XML coverage report
 - `--coverage-fail-under N`: Fail if coverage is below N%
@@ -97,6 +105,7 @@ The main build script (`build.sh`) performs:
 ### Manual Testing
 
 Test the CLI manually:
+
 ```bash
 pbpluginary --help
 pbpluginary scan
@@ -108,18 +117,20 @@ pbpluginary list
 ### Semantic Versioning
 
 The project uses [Semantic Versioning](https://semver.org/):
+
 - `MAJOR.MINOR.PATCH` (e.g., `1.2.3`)
 - `MAJOR.MINOR.PATCH-PRERELEASE` (e.g., `1.2.3-alpha.1`)
 
 ### Creating a Release
 
 1. Update `CHANGELOG.md` with release notes
-2. Run the release script:
+1. Run the release script:
    ```bash
    ./scripts/release.sh 1.2.3
    ```
 
 The release script will:
+
 - ✅ Validate version format
 - ✅ Check working directory is clean
 - ✅ Run full build and test
@@ -131,8 +142,8 @@ The release script will:
 If you need to create a release manually:
 
 1. Update CHANGELOG.md
-2. Commit changes
-3. Create and push tag:
+1. Commit changes
+1. Create and push tag:
    ```bash
    git tag -a v1.2.3 -m "Release version 1.2.3"
    git push origin v1.2.3
@@ -177,20 +188,22 @@ The GitHub Actions workflow (`.github/workflows/ci.yml`) provides:
 **Triggered on**: Push to main, pull requests, workflow dispatch
 
 **Jobs**:
+
 1. **Test Matrix**: Tests on Ubuntu, Windows, macOS with Python 3.9-3.12
-2. **Code Quality**: Black, isort, flake8, mypy
-3. **Coverage**: Codecov integration
-4. **Installation Test**: Verify CLI works
+1. **Code Quality**: Black, isort, flake8, mypy
+1. **Coverage**: Codecov integration
+1. **Installation Test**: Verify CLI works
 
 ### Continuous Deployment
 
 **Triggered on**: Git tags matching `v*`
 
 **Jobs**:
+
 1. **Build Python Package**: Source and wheel distributions
-2. **Build Binaries**: Platform-specific executables
-3. **Publish to PyPI**: Automatic PyPI release
-4. **GitHub Release**: Create release with assets
+1. **Build Binaries**: Platform-specific executables
+1. **Publish to PyPI**: Automatic PyPI release
+1. **GitHub Release**: Create release with assets
 
 ### Required Secrets
 
@@ -229,6 +242,7 @@ pyinstaller --onefile --name pbpluginary --console src/pedalboard_pluginary/__ma
 ### Binary Configuration
 
 PyInstaller configuration:
+
 - **Entry point**: `src/pedalboard_pluginary/__main__.py`
 - **Mode**: Single file (`--onefile`)
 - **Console**: Enabled (`--console`)
@@ -251,37 +265,43 @@ Binaries are automatically tested in CI:
 ### Feature Development
 
 1. Create feature branch:
+
    ```bash
    git checkout -b feature/my-feature
    ```
 
-2. Make changes and test:
+1. Make changes and test:
+
    ```bash
    ./build.sh
    ```
 
-3. Commit and push:
+1. Commit and push:
+
    ```bash
    git commit -m "Add my feature"
    git push origin feature/my-feature
    ```
 
-4. Create pull request
+1. Create pull request
 
 ### Bug Fixes
 
 1. Create bug fix branch:
+
    ```bash
    git checkout -b bugfix/issue-123
    ```
 
-2. Fix and test:
+1. Fix and test:
+
    ```bash
    ./build.sh
    ./scripts/test.sh --pattern "test_affected_area"
    ```
 
-3. Commit and push:
+1. Commit and push:
+
    ```bash
    git commit -m "Fix issue #123"
    git push origin bugfix/issue-123
@@ -310,20 +330,24 @@ Before committing, ensure:
 ### Common Issues
 
 **Version not detected correctly**:
+
 - Ensure you're in a git repository
 - Check that tags are pushed to remote
 - Verify `hatch-vcs` is installed
 
 **Build fails on code quality**:
+
 - Run `python -m black src/pedalboard_pluginary tests/`
 - Run `python -m isort src/pedalboard_pluginary tests/`
 - Fix any flake8 or mypy errors
 
 **Tests fail with import errors**:
+
 - Ensure `PYTHONPATH=src` is set
 - Install in development mode: `pip install -e .`
 
 **Binary build fails**:
+
 - Check PyInstaller is installed
 - Verify all dependencies are available
 - Check console for specific error messages

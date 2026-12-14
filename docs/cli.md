@@ -19,12 +19,12 @@ pbpluginary scan --extra-folders ~/Plugins
 pbpluginary scan --workers 4 --timeout 60
 ```
 
-| Option | Default | Meaning |
-|--------|---------|---------|
-| `--rescan` | off | Clear the cache first, then scan all plugins. |
-| `--extra-folders PATH` | — | Extra folder(s) to scan; repeatable. |
-| `--workers N` | CPU count (max 8) | Parallel scan workers. |
-| `--timeout N` | 30 | Seconds to wait for a single plugin before skipping it. |
+| Option                 | Default           | Meaning                                                 |
+| ---------------------- | ----------------- | ------------------------------------------------------- |
+| `--rescan`             | off               | Clear the cache first, then scan all plugins.           |
+| `--extra-folders PATH` | —                 | Extra folder(s) to scan; repeatable.                    |
+| `--workers N`          | CPU count (max 8) | Parallel scan workers.                                  |
+| `--timeout N`          | 30                | Seconds to wait for a single plugin before skipping it. |
 
 Each plugin loads in a separate subprocess. A plugin that hangs or crashes is recorded in the journal and skipped; the scan keeps going and can be resumed.
 
@@ -39,12 +39,12 @@ pbpluginary list --name reverb --vendor fabfilter
 pbpluginary list --format json
 ```
 
-| Option | Meaning |
-|--------|---------|
-| `--name TEXT` | Keep plugins whose name contains TEXT (case-insensitive). |
-| `--vendor TEXT` | Keep plugins whose vendor/manufacturer contains TEXT. |
-| `--type TEXT` | Keep only `vst3` or `aufx`. |
-| `--format {table,json,yaml}` | Output format (default `table`). |
+| Option                       | Meaning                                                   |
+| ---------------------------- | --------------------------------------------------------- |
+| `--name TEXT`                | Keep plugins whose name contains TEXT (case-insensitive). |
+| `--vendor TEXT`              | Keep plugins whose vendor/manufacturer contains TEXT.     |
+| `--type TEXT`                | Keep only `vst3` or `aufx`.                               |
+| `--format {table,json,yaml}` | Output format (default `table`).                          |
 
 ## json / yaml
 

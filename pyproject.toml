@@ -9,29 +9,27 @@ description = "A plugin scanner for Pedalboard"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
-authors = [
-    { name = "Adam Twardoch", email = "adam@twardoch.com" }
-]
+authors = [{ name = "Adam Twardoch", email = "adam@twardoch.com" }]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Topic :: Multimedia :: Sound/Audio",
-    "Topic :: Software Development :: Libraries :: Python Modules",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Multimedia :: Sound/Audio",
+  "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "pedalboard>=0.8.7",
-    "click>=8.1.0",
-    "rich>=13.0.0",
-    "pyyaml>=6.0.1",
-    "typing-extensions>=4.0.0; python_version < '3.11'",
-    "tqdm>=4.60.0",
+  "pedalboard>=0.8.7",
+  "click>=8.1.0",
+  "rich>=13.0.0",
+  "pyyaml>=6.0.1",
+  "typing-extensions>=4.0.0; python_version < '3.11'",
+  "tqdm>=4.60.0",
 ]
 
 [project.urls]
@@ -41,13 +39,13 @@ Tracker = "https://github.com/twardoch/pedalboard-pluginary/issues"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.4.4",
-    "pytest-cov>=4.1.0",
-    "mypy>=1.8.0",
-    "ruff>=0.6.0",
-    "psutil>=5.9.0", # Added for memory profiling in tests
-    "build>=0.10.0",
-    "twine>=4.0.0",
+  "pytest>=7.4.4",
+  "pytest-cov>=4.1.0",
+  "mypy>=1.8.0",
+  "ruff>=0.6.0",
+  "psutil>=5.9.0",     # Added for memory profiling in tests
+  "build>=0.10.0",
+  "twine>=4.0.0",
 ]
 
 [project.scripts]
@@ -57,10 +55,7 @@ pbpluginary = "pedalboard_pluginary.__main__:cli"
 testpaths = ["tests"]
 
 [tool.hatch.envs.hatch-test]
-extra-dependencies = [
-    "pytest-cov>=4.1.0",
-    "psutil>=5.9.0",
-]
+extra-dependencies = ["pytest-cov>=4.1.0", "psutil>=5.9.0"]
 
 [tool.ruff]
 line-length = 88
@@ -106,10 +101,4 @@ version-file = "src/pedalboard_pluginary/_version.py"
 packages = ["src/pedalboard_pluginary"]
 
 [tool.hatch.build.targets.sdist]
-include = [
-    "/src",
-    "/tests",
-    "/README.md",
-    "/LICENSE.txt",
-    "/CHANGELOG.md",
-]
+include = ["/src", "/tests", "/README.md", "/LICENSE.txt", "/CHANGELOG.md"]
